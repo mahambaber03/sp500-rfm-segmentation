@@ -1,0 +1,43 @@
+{
+  "constituent_source": "https://en.wikipedia.org/wiki/List_of_S%26P_500_companies",
+  "constituents_retrieved": "2026-12-01",
+  "price_source": "Yahoo Finance via yfinance, auto_adjust=False, actions=True",
+  "study_start": "2021-01-01",
+  "study_end_exclusive": "2025-01-01",
+  "benchmark": "^GSPC",
+  "observation_date": "2024-12-31",
+  "return_week_rule": "W-FRI, last available price, incomplete boundary weeks removed",
+  "return_weeks": 207,
+  "beta_window": "full study period, aligned week labels",
+  "rfm_frequency_monetary_window": "60 trading sessions ending on the observation date",
+  "rfm_recency_window": "full valid study history",
+  "high_volume_rule": "volume > 2 x mean volume of the preceding 20 sessions, day excluded",
+  "monetary_basis": "unadjusted Close x Volume, USD",
+  "transform": "log1p applied to Monetary, then StandardScaler per feature matrix",
+  "random_seed": 7,
+  "k_selected": {
+    "rr_ward": 5,
+    "rr_km": 5,
+    "act_ward": 5,
+    "act_km": 5
+  },
+  "shares_requested": 503,
+  "shares_excluded": 17,
+  "shares_in_common_set": 486,
+  "calculation_version": "v1",
+  "outputs": [
+    "clusters_2026-12-01.csv",
+    "feature_summary_2026-12-01.csv",
+    "features_2026-12-01.csv",
+    "sp500_2026-12-01.csv",
+    "sp500_exclusions_2026-12-01.csv",
+    "sp500_prices_2026-12-01.csv.gz"
+  ],
+  "versions": {
+    "python": "3.13.18",
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "yfinance": "0.2.66",
+    "sklearn": "1.6.1"
+  }
+}
